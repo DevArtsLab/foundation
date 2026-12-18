@@ -68,6 +68,34 @@ Note the deployment mechanics already recorded in foundation Section 4.7:
 `wrangler secret put` deploys a new version immediately, so a secret change
 that must ship with code uses the staged versions workflow instead.
 
+### 7.4 What was actually adopted (supersedes 7.3)
+
+Resolved 2026-11-15 (reference/config-open-questions.md S1 and S2): the lab
+runs the **vault** architecture, not the three-tier target above.
+
+- macOS Keychain is the single store for application secrets: generic
+  passwords under `<org>-<scope>` services, account = variable name.
+- Repositories and env templates hold `keychain://<service>/<account>`
+  references, never values; `vault/bin/envrun` resolves them into the child
+  process for its lifetime only.
+- `vault/bin/vault-track` keeps the org-project-env reference registry in
+  the workspace store (`<store>/vault.db`) with value-hash versions and an
+  audit log of every resolution.
+- Backups are age-encrypted snapshots written outside the workspace by
+  `vault/bin/vault-backup` (weekly, launchd), with a passphrase panic export
+  for recovery.
+- No Infisical or cross-platform runtime store was adopted: not worth its
+  operational cost at current volume. No 1Password account exists; `op://`
+  stays a supported envrun resolver option if one is ever added.
+- Tier 3 runtime sync targets are unchanged in principle: platform-native
+  stores (Worker secrets, Secrets Store, GitHub Actions secrets, Devin
+  secrets) are fed one-directionally, but the source of truth is the
+  Keychain, not SOPS ciphertext.
+- Revisit only if multi-machine or per-client isolation forces it.
+
+The 7.2 options analysis and 7.3 target are kept as the decision record of
+what was evaluated; 7.4 is the current truth.
+
 ## 8. Plane 4: distributed and self-hosted products
 
 For products shipped to users under a self-hosted distribution ADR

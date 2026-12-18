@@ -8,6 +8,29 @@
 | Delivery       | Assist client projects end to end                                 | Agents SDK inside the project (T2) or lab-owned agents acting on client repos                 | Scaffold agent, migration agent, QA agent, runbook writer      |
 | Public-facing  | Serve external visitors on lab and client surfaces                | Agents SDK Durable Object per visitor session; thin channel Workers as ingress (Section 15.6) | devartslab.com concierge, client site assistants               |
 
+### 15.1a Realized implementations (as of 2026-12-18)
+
+The model above is the target; these populations already exist in partial
+form:
+
+- **factory**: the first multi-agent pipeline. Work items flow through
+  classifier, analyst, implementer, and reviewer stations, each a fresh
+  `devin acp` session with nothing inherited; inputs travel in prompt text,
+  handoffs in artifact files, and permission enforcement happens at the ACP
+  layer, not only in prompts. This is the reference implementation for
+  station-style agent orchestration.
+- **session-voice**: the first voice channel into agent work. It bridges a
+  live Devin session hands-free, queues write-intent into a human-approved
+  outbox (the approval-gate pattern of 15.2 in practice), and carries
+  read-only assistant brains (OpenRouter, Ollama) that hand changes to
+  Devin rather than acting. Its command-center roadmap makes it the first
+  control-plane surface for the Section 23 administrative interface.
+- **vault**: secret resolution for agents without exposure: agents receive
+  `keychain://`-resolved variables in the child process only, every
+  resolution logged in the vault registry.
+- **agent-skills library**: forty skills shared across agent runtimes,
+  resolving by name per 15.5.
+
 ### 15.2 Shared contracts
 
 - Every agent has a written card in `docs/agents/<name>.md`: owner (named

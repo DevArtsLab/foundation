@@ -6,12 +6,21 @@ reconciles earlier `md/` and `docs/` variants into a single tree;
 
 ```text
 <repo>/
-  AGENTS.md                     agent-facing conventions for this repo
+  AGENTS.md                     one-line pointer to .agents/AGENTS.md once .agents/ is adopted
+  .agents/                      project-scope agent configuration (LAB-ADR-0002)
+    AGENTS.md                   ordered entry point: project map, project-specific rules, verification entrypoint
+    config.json                 optional project overrides; inherited workspace config supplies shared defaults
+    skills/                     repo-local skills; pending LAB-ADR-0002 skills decision
+  .devin/                       Devin CLI project config
+    hooks.v1.json               deterministic hooks (PreToolUse guards, session checks)
+    hooks/                      hook scripts; non-interactive, <5s timeout
+  CHANGELOG.md                  release entries: '## [x.y.z] - YYYY-MM-DD' + bullets
   README.md                     human entry point; links to docs/
   REPO_INDEX.md                         what lives where (regenerated on change)
   LICENSE                       per Q4; public repos must carry one
   SECURITY.md                   disclosure contact and supported versions
   .gitignore                    env files, keys, build output, OS junk
+  Makefile                      verification entrypoint for executable repos; delegates to native tooling
   .dev.vars.example             local configuration template; never real secrets
   wrangler.jsonc                environments, previews block, bindings, limits
   src/                          Worker entrypoint, domain modules, agents, workflows
@@ -40,11 +49,11 @@ contains and when it is required.
 Numbers are allocated once, lab-wide, so that an ADR reference means the
 same thing in every repository.
 
-| Range                     | Holds                                                                                                                  | Lives in                                |
-| ------------------------- | ---------------------------------------------------------------------------------------------------------------------- | --------------------------------------- |
+| Range                     | Holds                                                                                                                  | Lives in                                  |
+| ------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ----------------------------------------- |
 | `ADR-0001` to `ADR-0015`  | One per foundation decision D1 to D15, in order, recording the project's instantiation (accepted default or deviation) | the implementing repository's `docs/adr/` |
 | `ADR-0016` and upward     | Project-specific decisions with no foundation counterpart                                                              | the implementing repository's `docs/adr/` |
-| `LAB-ADR-0001` and upward | Lab-wide decisions that bind every project but are not themselves foundation decisions                                 | this repository's `decisions/`             |
+| `LAB-ADR-0001` and upward | Lab-wide decisions that bind every project but are not themselves foundation decisions                                 | this repository's `decisions/`            |
 
 Rules:
 

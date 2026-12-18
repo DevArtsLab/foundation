@@ -12,11 +12,11 @@ Why the system is this way: `doctrine`, `agent-model`, `config-model`, app threa
 
 ## reference/
 
-Facts and contracts: catalog, tiers, limits, cost, guardrails, layouts (`repo-layout`, `store-layout`), contracts, registers, glossary, open questions, risks, roadmap, market signals, audit events, admin interface, policies (`research-policy`, `pii-policy`, `repo-naming`), component sources, upstream resource register (`upstream-sources.yaml`; cite as `upstream:<id>`).
+Facts and contracts: catalog, tiers, limits, cost, guardrails, performance baseline, layouts (`repo-layout`, `store-layout`), contracts (`ai-cost-telemetry-contract`), registers, glossary, open questions, risks, roadmap, market signals, audit events, admin interface, policies (`research-policy`, `pii-policy`, `repo-naming`), component sources, upstream resource register (`upstream-sources.yaml`; cite as `upstream:<id>`).
 
 ## guides/
 
-Procedures: `project-start`, `predevelopment`, `adr-template`, `a6-recovery-path`, `security-txt`, `media-asset-hosting`.
+Procedures: `project-start`, `predevelopment`, `adr-template`, `a6-recovery-path`, `security-txt`, `media-asset-hosting`, `driver-seat-protocol`.
 
 ## Rules
 

@@ -4,8 +4,8 @@
 > What the lab collects to prove positioning; how roadmaps, resumes, and
 > pitches stay aligned.
 >
-> **Last scan:** 2026-11-02 (DEV-125 monthly pass + browser-automation
-> evidence; baseline 2026-10-28)
+> **Last scan:** 2026-12-07 (DEV-125 monthly pass; 2026-12-01 pass ran
+> Linear-only; baseline 2026-10-28)
 > **Driver:** Linear DEV-125 (living research ticket)
 > **Decay policy:** every fact carries a date + source. Facts older than 2
 > quarters are stale until re-verified by the next DEV-125 pass.

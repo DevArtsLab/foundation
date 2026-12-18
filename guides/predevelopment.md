@@ -151,7 +151,7 @@ Sections 10, 11, and 14.
 | Artifact                     | Content                                                                                                                                         | Location                          |
 | ---------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------- |
 | Data classification register | Every dataset with class (public, internal, client-confidential, regulated), owner, storage product, residency note                             | `docs/governance/classification.md` |
-| Retention schedule           | Period per class; deletion Workflow design; platform retention facts (Logs 7 days, Workflow state 30 days, Queues 14 days, Time Travel 30 days) | `docs/governance/retention.md`      |
+| Retention schedule           | Period per class; deletion Workflow design; platform retention facts per reference/limits.md | `docs/governance/retention.md`      |
 | Audit event catalog          | reference/audit-events.md baseline plus project events; which Worker emits each                                                                      | `docs/governance/audit-events.md`   |
 | Guardrail assignment         | For each foundation Section 10 guardrail: the mechanism, the configuration owner, the verification step                                          | `docs/governance/guardrails.md`     |
 | Threat model                 | foundation Section 14 table extended with project-specific threats and controls                                                                  | `docs/security/threat-model.md`     |

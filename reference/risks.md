@@ -9,6 +9,5 @@
 | D1 10 GB ceiling reached                                  | Medium     | Medium | Per-tenant or per-domain databases from day one; Hyperdrive escape hatch                                                         |
 | Preview leaks production data                             | Medium     | High   | Rule: no production bindings in Previews; Access on all Previews; review diff                                                    |
 | Agent cost runaway                                        | Medium     | Medium | AI Gateway spend limits; `limits.cpu_ms`; retry caps; monthly cost review                                                        |
-| Observability pricing change (2026-12-01)                 | Certain    | Low    | Re-estimate log volume before December; sampling policy ready                                                                    |
 | Deprecation of AI Gateway `/compat` endpoints             | Certain    | Low    | Use the REST API (`/ai/v1/*`) or `ai` binding for single calls and dynamic routes                                                |
 | Over-engineering small projects                           | Medium     | Medium | Tier system; ADR required to exceed tier                                                                                         |
