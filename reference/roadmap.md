@@ -8,18 +8,16 @@
 | 4. Client dispatch  | Workers for Platforms for a flagship client under D1 option C                                                                                                         | Second client deployed with per-client CPU limits and Outbound Worker; no cross-client data path found in review; metering visible in Analytics Engine                                                         |
 | 5. Public framework | This document set plus the scaffold generator published under the chosen license                                                                                      | An external developer scaffolds and deploys a T1 app unaided in under one day; license, SECURITY.md, and contribution guide present                                                                            |
 
-## Status review 2026-12-18
+## Current trajectory
 
-- The client-delivery phases above describe the platform spine trajectory.
-- Reality since this roadmap was written: the lab built its agentic operations layer first, ahead of the client-delivery phases.
+- The lab builds its agentic operations layer ahead of the client spine: lab operations are the first customer of the agent layer, and client-delivery phases inherit what the operations layer proves.
 
-Realized since the roadmap (implementation detail: concepts/agent-model.md 15.1a):
+Operations-layer systems (implementation detail: concepts/agent-model.md 15.1a):
 
 - **factory**: multi-station software factory on local `devin acp` sessions.
 - **session-voice**: voice companion bridging live Devin sessions; roadmap to become the lab's agentic command center (`session-voice` repo, `docs/command-center-roadmap.md`).
 - **vault**: keychain-backed secret resolution (reference/secrets-tiers.md 7.4).
-- **agent-skills**: forty-skill library installed fleet-wide.
+- **agent-skills**: shared skill library installed fleet-wide.
 - **Fleet operations**: pnpm fleet policy, renovate dependency automation, PR automation chain, repo hygiene audits, Linear as system of record.
 
-- The administrative management interface of Section 23, previously aspirational, gets its first implementation through the command center: devartslab-admin as the shell, session-voice as the voice runtime, converging per the command-center roadmap.
-- Phase ordering implication: the agent layer (Phase 3) is being built ahead of the client spine (Phases 1-2) because lab operations are its first customer; client-delivery phases inherit what the operations layer proves.
+- The administrative management interface of Section 23 is implemented through the command center: devartslab-admin as the shell, session-voice as the voice runtime, converging per the command-center roadmap.

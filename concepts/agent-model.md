@@ -8,7 +8,7 @@
 | Delivery       | Assist client projects end to end                                 | Agents SDK inside the project (T2) or lab-owned agents acting on client repos                 | Scaffold agent, migration agent, QA agent, runbook writer      |
 | Public-facing  | Serve external visitors on lab and client surfaces                | Agents SDK Durable Object per visitor session; thin channel Workers as ingress (Section 15.6) | devartslab.com concierge, client site assistants               |
 
-### 15.1a Realized implementations (as of 2026-12-18)
+### 15.1a Current implementations
 
 The model above is the target; these populations already exist in partial form:
 

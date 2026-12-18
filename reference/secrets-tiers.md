@@ -60,7 +60,7 @@ Rules for the sync:
 
 Note the deployment mechanics already recorded in foundation Section 4.7: `wrangler secret put` deploys a new version immediately, so a secret change that must ship with code uses the staged versions workflow instead.
 
-### 7.4 What was actually adopted (supersedes 7.3)
+### 7.4 Adopted architecture (supersedes 7.3)
 
 Resolved 2026-11-15 (reference/config-open-questions.md S1 and S2): the lab runs the **vault** architecture, not the three-tier target above.
 
@@ -73,7 +73,6 @@ Resolved 2026-11-15 (reference/config-open-questions.md S1 and S2): the lab runs
 - Tier 3 runtime sync targets are unchanged in principle: platform-native stores (Worker secrets, Secrets Store, GitHub Actions secrets, Devin secrets) are fed one-directionally, but the source of truth is the Keychain, not SOPS ciphertext.
 - Revisit only if multi-machine or per-client isolation forces it.
 
-The 7.2 options analysis and 7.3 target are kept as the decision record of what was evaluated; 7.4 is the current truth.
 
 ## 8. Plane 4: distributed and self-hosted products
 

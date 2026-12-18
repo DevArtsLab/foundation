@@ -11,28 +11,28 @@
 
 ## Prevention baseline (from the accepted control)
 
-- Two hardware security keys registered per provider where supported: primary (on person) and backup (stored at home, in a separate location from the primary key and the machine).
-- Recovery codes generated at 2FA enrollment, stored in the password manager.
+- At least two second factors registered per provider where supported (for example an authenticator app plus a passkey or a backup phone), so losing one factor is not a lockout.
+- Recovery codes generated at 2FA enrollment, stored in the lab credential store (reference/secrets-tiers.md 7.4); machine-resident storage inherits the machine-theft caveat below.
 - Recovery email and phone on Google, and recovery email on GitHub and Cloudflare: the values currently on file at each provider are the accepted recovery contacts; do not "clean them up" without updating this doc.
 - GitHub fallback: SSH key + `gh` OAuth token on the machine; do not rely on these as the sole recovery path since a stolen machine kills both.
 
 ## Recovery procedures
 
-### Lost hardware key (account still accessible)
+### Lost second factor (account still accessible)
 
-1. Sign in with the backup key or a stored recovery code.
-2. Remove the lost key from the provider's security-key list.
-3. Register a replacement key; restore the two-key baseline.
+1. Sign in with the other registered factor or a stored recovery code.
+2. Remove the lost factor from the provider's security settings.
+3. Register a replacement factor.
 4. Open an incident issue in Linear (label `Incident`); record provider, date, and what was rotated.
 
-### Lost all hardware keys, recovery codes available
+### Lost all second factors, recovery codes available
 
-1. Sign in with a recovery code from the password manager.
+1. Sign in with a recovery code from the credential store.
 2. Rotate all active sessions (provider "sign out all sessions").
-3. Register new keys; regenerate recovery codes and update the password manager.
+3. Register new factors; regenerate recovery codes and update the store.
 4. Open an incident issue in Linear (label `Incident`).
 
-### Lost all keys and recovery codes (full lockout)
+### Lost all factors and recovery codes (full lockout)
 
 - **GitHub**: account recovery via the on-file recovery email; support fallback requires verified account details.
 - **Cloudflare**: recovery via the on-file account email; if email unreachable, Cloudflare support verification flow.
@@ -41,7 +41,7 @@
 
 Open an incident issue (label `Incident`) once access is restored.
 
-### Key suspected stolen or credential replayed (compromise, not just loss)
+### Factor suspected stolen or credential replayed (compromise, not just loss)
 
 1. Treat as an incident, not a lockout.
    - Sign out all sessions on every provider from a known-clean device.
@@ -53,7 +53,6 @@ Open an incident issue (label `Incident`) once access is restored.
 
 ## Owner decisions (2026-10-28)
 
-- Backup hardware key: stored at home, separate location from primary key and machine.
-- Recovery codes: password manager.
+- Recovery codes: lab credential store (reference/secrets-tiers.md 7.4).
 - Recovery contacts: current on-file values at each provider; recorded as accepted, not enumerated here.
 - Event logging: dedicated Linear issue per event under the `Incident` label (not folded into the monthly review issue).
