@@ -1,7 +1,6 @@
 # Design principles
 
-Each principle states the rule, the reason it exists, the concrete
-consequence for projects, and how compliance is checked.
+Each principle states the rule, the reason it exists, the concrete consequence for projects, and how compliance is checked.
 
 | #   | Principle                                             | Why                                                                                        | Consequence                                                                                                                                  | How checked                                                                  |
 | --- | ----------------------------------------------------- | ------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |

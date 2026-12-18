@@ -8,19 +8,14 @@
 | Rendered dotenv files                                      | Gitignored, treated as disposable cache, regenerated on demand | Short-lived plaintext is acceptable; permanent plaintext is not                                       |
 | Live API keys with frequent rotation                       | Prefer a runtime store over committed ciphertext               | Git history preserves ciphertext permanently; "encrypted today" is only as strong as the key, forever |
 
-Important limitation to record: encrypted-in-git patterns put ciphertext in
-history permanently. If the age key leaks, every historical version is
-exposed, and rewriting history does not reach forks or clones. Encryption
-is not deletion. High-churn, high-value credentials belong in a runtime
-store (Section 7), not in a committed file.
+- Important limitation to record: encrypted-in-git patterns put ciphertext in history permanently.
+- If the age key leaks, every historical version is exposed, and rewriting history does not reach forks or clones.
+- Encryption is not deletion.
+- High-churn, high-value credentials belong in a runtime store (Section 7), not in a committed file.
 
 Remediation sequence implied by the Section 2 findings, in priority order:
 
-1. Rotate anything that was ever stored in plaintext, on the assumption
-   that plaintext-at-rest is compromised-until-rotated.
-2. Move person data out of git tracking, then re-add it as SOPS ciphertext;
-   treat existing history as exposed and scrub or abandon the repository.
-3. Move human-only material (recovery codes, certificates) to a password
-   manager.
-4. Replace absolute paths in generated artifacts with root-relative
-   resolution.
+1. Rotate anything that was ever stored in plaintext, on the assumption that plaintext-at-rest is compromised-until-rotated.
+2. Move person data out of git tracking, then re-add it as SOPS ciphertext; treat existing history as exposed and scrub or abandon the repository.
+3. Move human-only material (recovery codes, certificates) to a password manager.
+4. Replace absolute paths in generated artifacts with root-relative resolution.

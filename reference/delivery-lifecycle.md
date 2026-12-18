@@ -1,8 +1,7 @@
 # Delivery lifecycle as a durable Workflow
 
-The lab models each project engagement as one Workflow instance with five
-phases. Each phase is a step group that checkpoints its outputs and pauses
-on a `waitForEvent` approval gate.
+- The lab models each project engagement as one Workflow instance with five phases.
+- Each phase is a step group that checkpoints its outputs and pauses on a `waitForEvent` approval gate.
 
 | Phase       | Inputs                       | Work (human and agent)                                                      | Produced artifacts (durable)                                                                  | Gate to exit                                                    |
 | ----------- | ---------------------------- | --------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- | --------------------------------------------------------------- |
@@ -14,19 +13,13 @@ on a `waitForEvent` approval gate.
 
 Mechanics:
 
-- The Workflow instance ID is the project slug plus engagement number, so
-  any agent or human can locate state deterministically.
-- Each step writes its intent to D1 before performing external side effects
-  (idempotency by construction; Section 9, D2).
-- Approval events carry the approver identity from Access and are written
-  to the audit trail (Appendix B, `gate.approved`).
+- The Workflow instance ID is the project slug plus engagement number, so any agent or human can locate state deterministically.
+- Each step writes its intent to D1 before performing external side effects (idempotency by construction; Section 9, D2).
+- Approval events carry the approver identity from Access and are written to the audit trail (Appendix B, `gate.approved`).
 - Artifacts over 1 MiB are stored in R2 with the key returned by the step.
-- Because completed Workflow state retention defaults to 7 days on Paid for
-  new Workflows (30-day maximum), the final step exports a project summary
-  record to D1 and the full step log to R2.
+- Because completed Workflow state retention defaults to 7 days on Paid for new Workflows (30-day maximum), the final step exports a project summary record to D1 and the full step log to R2.
 
 ## 9. Foundation decisions D1 to D15
 
-Each decision has a default, the alternatives, the criteria that would
-change it, and the facts that drove it. Projects instantiate these as ADRs
-(Appendix A) and record deviations.
+- Each decision has a default, the alternatives, the criteria that would change it, and the facts that drove it.
+- Projects instantiate these as ADRs (Appendix A) and record deviations.

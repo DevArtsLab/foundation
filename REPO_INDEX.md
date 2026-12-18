@@ -1,9 +1,6 @@
 # REPO_INDEX.md - foundation
 
-> Single source of truth for what lives in this repository.
-> Regenerate when files or folders are added, removed, or substantially rewritten.
->
-> **Last updated:** 2026-11-11
+> Single source of truth for what lives in this repository. > Regenerate when files or folders are added, removed, or substantially rewritten. > > **Last updated:** 2026-11-11
 
 ## Top-level
 
@@ -18,5 +15,4 @@
 | `guides/`       | project-start, predevelopment, adr-template, a6-recovery-path, security-txt                                                                                                                                               |
 | `.gitignore`    | Ignore rules                                                                                                                                                                                                              |
 
-Predecessor monoliths (MEGA-PLAN, CONFIG-AND-SECRETS, PRE-DEVELOPMENT)
-decomposed into this tree on 2026-11-01; IDs (`D##`, `Section N`) preserved.
+Predecessor monoliths (MEGA-PLAN, CONFIG-AND-SECRETS, PRE-DEVELOPMENT) decomposed into this tree on 2026-11-01; IDs (`D##`, `Section N`) preserved.

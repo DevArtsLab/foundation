@@ -1,11 +1,8 @@
 # Pre-Development Blueprint
 
-> What a DevArts Lab project must produce before the first line of
-> application code. Companion to [INDEX](../INDEX.md), which holds
-> the platform research, the foundation decisions D1 to D15, guardrails,
-> governance, cost model, and the master repository layout. This document
-> turns that plan into a per-project production list with document outlines
-> and exit criteria.
+- > What a DevArts Lab project must produce before the first line of > application code.
+- Companion to [INDEX](../INDEX.md), which holds > the platform research, the foundation decisions D1 to D15, guardrails, > governance, cost model, and the master repository layout.
+- This document > turns that plan into a per-project production list with document outlines > and exit criteria.
 
 | Field        | Value                                              |
 | ------------ | -------------------------------------------------- |
@@ -34,11 +31,9 @@
 
 ## 1. How the phases map to artifacts
 
-The lab's delivery lifecycle (foundation Section 8) has Research, Design,
-Development, Launch, and Operate phases. Pre-development covers Research and
-Design and ends at the Design gate. Each pre-development artifact below is
-durable (stored in the repository under `docs/` and mirrored to R2 by the
-Delivery Workflow) and has an owner, a reviewer, and an exit criterion.
+- The lab's delivery lifecycle (foundation Section 8) has Research, Design, Development, Launch, and Operate phases.
+- Pre-development covers Research and Design and ends at the Design gate.
+- Each pre-development artifact below is durable (stored in the repository under `docs/` and mirrored to R2 by the Delivery Workflow) and has an owner, a reviewer, and an exit criterion.
 
 | Blueprint section | Lifecycle phase | Gate that consumes it                     |
 | ----------------- | --------------- | ----------------------------------------- |
@@ -50,8 +45,7 @@ Delivery Workflow) and has an owner, a reviewer, and an exit criterion.
 
 ## 2. Phase 1: Research and discovery
 
-Goal: understand the problem, the users, the market, and the constraints
-well enough to choose a tier and write a PRD.
+Goal: understand the problem, the users, the market, and the constraints well enough to choose a tier and write a PRD.
 
 | Artifact                | Content                                                                                         | Location                      |
 | ----------------------- | ----------------------------------------------------------------------------------------------- | ----------------------------- |
@@ -63,10 +57,7 @@ well enough to choose a tier and write a PRD.
 | Risk register (initial) | Project risks with likelihood, impact, owner; seeded from foundation Section 18                  | `docs/research/risks.md`        |
 | Tier proposal           | T0 to T3 recommendation with justification (foundation Section 5.3)                              | `docs/research/tier.md`         |
 
-Research methods the lab uses: desk research with cited sources, structured
-interviews, Browser Run based scans where rendering is required, and the
-lab's own research agents (foundation Section 15) with human review of every
-claim that will reach a client.
+Research methods the lab uses: desk research with cited sources, structured interviews, Browser Run based scans where rendering is required, and the lab's own research agents (foundation Section 15) with human review of every claim that will reach a client.
 
 ## 3. Phase 2: Design and UX
 
@@ -82,9 +73,8 @@ Goal: visualize the user journey and the system before implementation.
 
 ## 4. Phase 3: Architecture and tech stack (Cloudflare-native)
 
-Goal: make the deliberate technical decisions and record them. Production
-targets Cloudflare; local development runs the same `workerd` runtime via
-`wrangler dev` or the Vite plugin (foundation Section 6).
+- Goal: make the deliberate technical decisions and record them.
+- Production targets Cloudflare; local development runs the same `workerd` runtime via `wrangler dev` or the Vite plugin (foundation Section 6).
 
 | Artifact                  | Content                                                                                                                                                                                 | Location                          |
 | ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------- |
@@ -98,9 +88,7 @@ targets Cloudflare; local development runs the same `workerd` runtime via
 
 ### 4.1 Required foundation ADRs
 
-Every project instantiates these from foundation Section 9 before
-development. "Accept default" is a valid decision but must still be
-recorded with the date the defaults were checked.
+Every project instantiates these from foundation Section 9 before development. "Accept default" is a valid decision but must still be recorded with the date the defaults were checked.
 
 | ADR      | Foundation decision                            | Lab default (summary)                                                                                                                     |
 | -------- | ---------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
@@ -120,14 +108,13 @@ recorded with the date the defaults were checked.
 | ADR-0014 | D14 Configuration and secret management        | Central store per plane; repository holds references, never values; nothing plaintext at rest                                             |
 | ADR-0015 | D15 Model provider and local inference         | Devin quota primary for engineering work; local inference only on exhaustion, never silently; product inference through AI Gateway        |
 
-Numbering: this block is reserved lab-wide. Project-specific ADRs start at
-`ADR-0016`, and decisions binding more than one project are `LAB-ADR`
-entries in the foundation repository. See foundation Section 16.1.
+- Numbering: this block is reserved lab-wide.
+- Project-specific ADRs start at `ADR-0016`, and decisions binding more than one project are `LAB-ADR` entries in the foundation repository.
+- See foundation Section 16.1.
 
 ## 5. Phase 4: Agent, workflow, and implementation planning
 
-Goal: define module responsibilities and the agentic model so the codebase
-starts with clean separation.
+Goal: define module responsibilities and the agentic model so the codebase starts with clean separation.
 
 | Artifact               | Content                                                                                                                                        | Location                           |
 | ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------- |
@@ -138,20 +125,17 @@ starts with clean separation.
 | API and tool contracts | OpenAPI for HTTP, AsyncAPI for queues and events, MCP tool schemas with least-privilege scope declarations                                     | `docs/api/`                          |
 | Test strategy          | Workers Vitest integration coverage, DO and Workflow test APIs, Preview smoke tests, agent evaluation plan (tool-call success, regression set) | `docs/architecture/testing.md`       |
 
-Agent evaluation note: evaluation criteria are project-specific (for
-example latency for a voice agent, extraction accuracy for a document
-agent); the plan must name the metrics, the fixture set, and the pass
-threshold.
+Agent evaluation note: evaluation criteria are project-specific (for example latency for a voice agent, extraction accuracy for a document agent); the plan must name the metrics, the fixture set, and the pass threshold.
 
 ## 6. Phase 5: Guardrails, governance, and security planning
 
-Goal: design guardrails in, not bolt them on. Each row maps to foundation
-Sections 10, 11, and 14.
+- Goal: design guardrails in, not bolt them on.
+- Each row maps to foundation Sections 10, 11, and 14.
 
 | Artifact                     | Content                                                                                                                                         | Location                          |
 | ---------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------- |
 | Data classification register | Every dataset with class (public, internal, client-confidential, regulated), owner, storage product, residency note                             | `docs/governance/classification.md` |
-| Retention schedule           | Period per class; deletion Workflow design; platform retention facts (Logs 7 days, Workflow state 30 days, Queues 14 days, Time Travel 30 days) | `docs/governance/retention.md`      |
+| Retention schedule           | Period per class; deletion Workflow design; platform retention facts per reference/limits.md | `docs/governance/retention.md`      |
 | Audit event catalog          | reference/audit-events.md baseline plus project events; which Worker emits each                                                                      | `docs/governance/audit-events.md`   |
 | Guardrail assignment         | For each foundation Section 10 guardrail: the mechanism, the configuration owner, the verification step                                          | `docs/governance/guardrails.md`     |
 | Threat model                 | foundation Section 14 table extended with project-specific threats and controls                                                                  | `docs/security/threat-model.md`     |
@@ -161,8 +145,8 @@ Sections 10, 11, and 14.
 
 ## 7. Document locations in the master layout
 
-The layout is defined once in foundation Section 16. The pre-development
-artifacts occupy these directories:
+- The layout is defined once in foundation Section 16.
+- The pre-development artifacts occupy these directories:
 
 ```text
 docs/
@@ -180,10 +164,7 @@ docs/
   runbooks/               created during Development; launch, rollback, restore
 ```
 
-Repository root files (`AGENTS.md`, `README.md`, `REPO_INDEX.md`,
-`LICENSE`, `SECURITY.md`, `.gitignore`, `.dev.vars.example`,
-`wrangler.jsonc`) are listed in foundation Section 16 and created by the
-scaffold.
+Repository root files (`AGENTS.md`, `README.md`, `REPO_INDEX.md`, `LICENSE`, `SECURITY.md`, `.gitignore`, `.dev.vars.example`, `wrangler.jsonc`) are listed in foundation Section 16 and created by the scaffold.
 
 ## 8. Document outlines
 
@@ -203,17 +184,13 @@ Minimum headings for the artifacts that most often come back incomplete.
 ### 8.2 C4 (`docs/architecture/c4.md`)
 
 1. System context: users, external systems, AI providers, client systems
-2. Containers: each Cloudflare product in use as a container; data flows;
-   environments annotated
-3. Components: Worker modules, Durable Object classes, Workflow classes,
-   agents, queues
+2. Containers: each Cloudflare product in use as a container; data flows; environments annotated
+3. Components: Worker modules, Durable Object classes, Workflow classes, agents, queues
 4. Deployment view: dev, preview, prod; Previews isolation noted per binding
 
 ### 8.3 Data classification register (`docs/governance/classification.md`)
 
-Table columns: dataset, description, class, owner, storage product,
-tenant-scoped (yes or no), residency requirement, retention period, audit
-events emitted, AI exposure (may be sent to a model: yes or no).
+Table columns: dataset, description, class, owner, storage product, tenant-scoped (yes or no), residency requirement, retention period, audit events emitted, AI exposure (may be sent to a model: yes or no).
 
 ### 8.4 Agent card (`docs/agents/<name>.md`)
 
@@ -229,49 +206,36 @@ events emitted, AI exposure (may be sent to a model: yes or no).
 
 ### 8.5 Environment map (`docs/architecture/environments.md`)
 
-Table columns: binding, dev (local), preview (isolated or shared, resource
-name), prod (resource name), notes. Followed by: Access policy per
-environment, Workflow instance ID prefixing scheme, queue consumer testing
-approach (consumers cannot target Previews).
+- Table columns: binding, dev (local), preview (isolated or shared, resource name), prod (resource name), notes.
+- Followed by: Access policy per environment, Workflow instance ID prefixing scheme, queue consumer testing approach (consumers cannot target Previews).
 
 ### 8.6 Threat model (`docs/security/threat-model.md`)
 
-Table columns: threat, vector, asset and data class, foundation control
-(foundation Section 14), project control, owner, verification. Followed by
-accepted risks with sign-off.
+- Table columns: threat, vector, asset and data class, foundation control (foundation Section 14), project control, owner, verification.
+- Followed by accepted risks with sign-off.
 
 ## 9. Pre-development exit criteria
 
-A project may enter Development when all of the following are true and
-recorded in the Design gate approval (foundation Section 8):
+A project may enter Development when all of the following are true and recorded in the Design gate approval (foundation Section 8):
 
 1. PRD approved with measurable success metrics.
 2. Tier recorded; every product outside the tier has an ADR.
-3. ADR-0001 to ADR-0015 exist (accepted default or deviation), with the date
-   the foundation defaults and relevant limits were re-verified.
-4. C4 and data models committed, every entity mapped to a storage product
-   and a data class.
-5. Environment map complete; `previews` block declares no production
-   bindings; Access policy defined for Previews and internal surfaces.
+3. ADR-0001 to ADR-0015 exist (accepted default or deviation), with the date the foundation defaults and relevant limits were re-verified.
+4. C4 and data models committed, every entity mapped to a storage product and a data class.
+5. Environment map complete; `previews` block declares no production bindings; Access policy defined for Previews and internal surfaces.
 6. Cost estimate complete with an approval threshold for spend gates.
-7. Agent cards exist for every agent in scope with tool scopes and approval
-   points.
-8. Workflow definitions sketched with steps, gates, retry policy, and
-   idempotency approach.
-9. Guardrail assignment complete: AI Gateway routing, MCP scopes, approval
-   gates, audit events, CPU limits, secrets plan.
-10. Data classification register, retention schedule, and AI data policy
-    complete.
+7. Agent cards exist for every agent in scope with tool scopes and approval points.
+8. Workflow definitions sketched with steps, gates, retry policy, and idempotency approach.
+9. Guardrail assignment complete: AI Gateway routing, MCP scopes, approval gates, audit events, CPU limits, secrets plan.
+10. Data classification register, retention schedule, and AI data policy complete.
 11. Threat model reviewed and accepted risks signed.
-12. Test strategy written, including Preview smoke tests and agent
-    evaluation metrics.
-13. Linear issue tree created and linked to the engagement Workflow instance
-    ID.
+12. Test strategy written, including Preview smoke tests and agent evaluation metrics.
+13. Linear issue tree created and linked to the engagement Workflow instance ID.
 
 ## 10. Tier-based minimum sets
 
-Not every project needs every artifact. The tier (foundation Section 5.3)
-sets the minimum.
+- Not every project needs every artifact.
+- The tier (foundation Section 5.3) sets the minimum.
 
 | Artifact group                              | T0                  | T1  | T2  | T3  |
 | ------------------------------------------- | ------------------- | --- | --- | --- |

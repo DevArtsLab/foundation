@@ -1,7 +1,7 @@
 # Guardrails
 
-Guardrails are platform features, not conventions. Each row names the
-mechanism precisely enough to be verified in configuration review.
+- Guardrails are platform features, not conventions.
+- Each row names the mechanism precisely enough to be verified in configuration review.
 
 | Guardrail          | Mechanism                                                                                                                                                                                                                                                    | Applies to                                       | Verification                                                                                                   |
 | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------ | -------------------------------------------------------------------------------------------------------------- |

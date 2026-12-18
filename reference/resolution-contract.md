@@ -1,7 +1,7 @@
 # Resolution contract
 
-Precedence, first hit wins. This mirrors the chain already proven in the
-RTS repository:
+- Precedence, first hit wins.
+- This mirrors the chain already proven in the RTS repository:
 
 | Order | Source                                                             | Use                                                  |
 | ----- | ------------------------------------------------------------------ | ---------------------------------------------------- |
@@ -12,9 +12,7 @@ RTS repository:
 
 Rules:
 
-- No tool, template, generated artifact, or scheduler entry may contain an
-  absolute path to the store. The current scheduler job in
-  agent-research-kit violates this and is the reference case for the fix.
-- Resolution failure is a hard error with a remediation message, never a
-  silent fallback to a default or an empty value (foundation principle 13).
+- No tool, template, generated artifact, or scheduler entry may contain an absolute path to the store.
+  - The current scheduler job in agent-research-kit violates this and is the reference case for the fix.
+- Resolution failure is a hard error with a remediation message, never a silent fallback to a default or an empty value (foundation principle 13).
 - The root marker carries a schema version so the layout can migrate.
