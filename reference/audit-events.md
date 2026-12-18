@@ -1,23 +1,17 @@
 # Audit event catalog (baseline)
 
-Every project emits at least these events through the Tail Worker or
-application logging. Field names are illustrative; the schema is defined in
-the scaffold.
+- Every project emits at least these events through the Tail Worker or application logging.
+- Field names are illustrative; the schema is defined in the scaffold.
 
 Integrity rules, adopted from the waykeeper Logbook:
 
-- Events use the CloudEvents 1.0 envelope; event types are registered in a
-  schema file, and unregistered types are rejected.
-- Payloads are referenced by digest (`inputs_digest`, `outputs_digest`),
-  never embedded raw; the log proves tampering without storing content.
-- Each tenant's events form a hash chain: `hash = sha256(prev_hash +
-normalized_json(event))` over deterministically serialized JSON (sorted
-  keys, no whitespace). The chain is verified on a schedule and the
-  verification result is itself an event.
-- The write is synchronous: the event lands before the step's result is
-  returned. No event, no result.
-- Deletion replaces content fields with tombstones while keeping the
-  chain valid.
+- Events use the CloudEvents 1.0 envelope; event types are registered in a schema file, and unregistered types are rejected.
+- Payloads are referenced by digest (`inputs_digest`, `outputs_digest`), never embedded raw; the log proves tampering without storing content.
+- Each tenant's events form a hash chain: `hash = sha256(prev_hash + normalized_json(event))` over deterministically serialized JSON (sorted keys, no whitespace).
+The chain is verified on a schedule and the verification result is itself an event.
+- The write is synchronous: the event lands before the step's result is returned.
+  - No event, no result.
+- Deletion replaces content fields with tombstones while keeping the chain valid.
 
 | Event                            | Emitted when                                                               | Minimum fields                                               |
 | -------------------------------- | -------------------------------------------------------------------------- | ------------------------------------------------------------ |

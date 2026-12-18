@@ -1,7 +1,8 @@
 # Workspace store: entity-first layout (D14)
 
-The target tree. The workspace root is the unit of portability: move it,
-and nothing breaks. Delete any project directory, and no secret is lost.
+- The target tree.
+- The workspace root is the unit of portability: move it, and nothing breaks.
+- Delete any project directory, and no secret is lost.
 
 ```text
 <workspace-root>/                     any path; discovered, never hardcoded
@@ -45,13 +46,12 @@ and nothing breaks. Delete any project directory, and no secret is lost.
 
 Layout rules:
 
-- Partition by owning entity first; providers nest underneath. A new
-  project, org, or consultant is one new top dir - no reshuffling.
-- Uniform leaf: every `<entity>/<platform>/<env>/` holds the same
-  `{secrets, config, data}` triple. `_default` and `_template` dirs hold
-  per-entity-type defaults (proven in the RTS repository).
-- Encrypt `secrets/` subtrees only; `config/` and `data/` stay tracked
-  plaintext. `env/` renders gitignored dotenv at the mirrored entity path.
+- Partition by owning entity first; providers nest underneath.
+  - A new project, org, or consultant is one new top dir - no reshuffling.
+- Uniform leaf: every `<entity>/<platform>/<env>/` holds the same `{secrets, config, data}` triple.
+  - `_default` and `_template` dirs hold per-entity-type defaults (proven in the RTS repository).
+- Encrypt `secrets/` subtrees only; `config/` and `data/` stay tracked plaintext.
+  - `env/` renders gitignored dotenv at the mirrored entity path.
 
 Data flow for a local run:
 
@@ -76,14 +76,9 @@ Data flow for a local run:
 
 Why this satisfies the requirements:
 
-- **Delete a repository safely.** Credentials live under
-  `config/projects/<slug>/`, outside the checkout. Removing the
-  checkout removes no secret. Re-cloning restores a working project with no
-  credential re-entry.
-- **Move the workspace.** Every path is relative to the discovered root, so
-  relocating to a different user profile, a container mount, or another
-  machine changes one thing: where the root happens to be.
-- **Rebrand.** Identity manifests are data in `config/identity/`, so the
-  brand is swapped, not refactored.
-- **Keyed by slug, not path.** Renaming or relocating a project directory
-  does not orphan its secrets.
+- **Delete a repository safely.** Credentials live under `config/projects/<slug>/`, outside the checkout.
+  - Removing the checkout removes no secret.
+  - Re-cloning restores a working project with no credential re-entry.
+- **Move the workspace.** Every path is relative to the discovered root, so relocating to a different user profile, a container mount, or another machine changes one thing: where the root happens to be.
+- **Rebrand.** Identity manifests are data in `config/identity/`, so the brand is swapped, not refactored.
+- **Keyed by slug, not path.** Renaming or relocating a project directory does not orphan its secrets.

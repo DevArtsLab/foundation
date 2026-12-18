@@ -1,8 +1,7 @@
 # foundation
 
-Decisions, contracts, and procedures governing every repository produced
-from this workspace. Platform and brand are recorded as decisions here,
-not assumed.
+- Decisions, contracts, and procedures governing every repository produced from this workspace.
+- Platform and brand are recorded as decisions here, not assumed.
 
 Documentation only: no code, templates, or configuration.
 
@@ -17,9 +16,7 @@ See [INDEX.md](INDEX.md).
 
 ## Status
 
-- Facts decay per [reference/research-policy.md](reference/research-policy.md);
-  source URLs in [reference/source-register.md](reference/source-register.md),
-  pass journal in `../research/foundation/source-verification-log.md`.
+- Facts decay per [reference/research-policy.md](reference/research-policy.md); source URLs in [reference/source-register.md](reference/source-register.md), pass journal in `../research/foundation/source-verification-log.md`.
 - License: CC-BY-4.0 ([LICENSE](LICENSE)).
 - Work tracked in Linear (DevArts Lab workspace).
 

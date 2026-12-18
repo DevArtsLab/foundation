@@ -1,9 +1,8 @@
 # Cloudflare product catalog by concern
 
-This section is the research core. Each concern lists the products that
-serve it, the deciding requirement between them, maturity and plan notes,
-and the lab default. Numbers are summarized in Section 13 and sourced in
-Section 22.
+- This section is the research core.
+- Each concern lists the products that serve it, the deciding requirement between them, maturity and plan notes, and the lab default.
+- Numbers are summarized in Section 13 and sourced in Section 22.
 
 ### 4.1 Compute and request handling
 
@@ -16,13 +15,13 @@ Section 22.
 | Snippets and Rules    | Small edge transforms without a Worker                         | Prefer Rules for redirects and header rewrites; keep application logic in Workers                                                                   |
 | Pages                 | Legacy static hosting                                          | Not for new projects; Workers with Static Assets is the recommendation; preserve existing Pages during maintenance only                             |
 
-Deciding requirement: anything that is application logic runs in a Worker.
-Static files ride along as Static Assets. Pages is excluded for new work.
+- Deciding requirement: anything that is application logic runs in a Worker.
+- Static files ride along as Static Assets.
+- Pages is excluded for new work.
 
 ### 4.2 Storage and data
 
-Cloudflare publishes a storage selection guide; the lab condenses it into
-the following decision matrix.
+Cloudflare publishes a storage selection guide; the lab condenses it into the following decision matrix.
 
 | Need                                                      | Product                                   | Deciding requirement                                                                             | Key constraints                                                                                                                                                                      |
 | --------------------------------------------------------- | ----------------------------------------- | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -39,19 +38,13 @@ the following decision matrix.
 
 Lab guidance:
 
-- Start every project with D1 for relational data and one Durable Object
-  class per coordination atom. Add R2 the moment files or large artifacts
-  appear. Add KV only for read-heavy configuration or sessions.
-- Design D1 schemas for horizontal split from day one: per-tenant or
-  per-domain databases are cheap (100,000 databases included per account,
-  0.10 per month each above; usage and storage billed separately), and 10 GB
-  per database is a hard ceiling. Paginate large result sets: query results
-  over 50 MB fail from 2026-11-04.
-- Use `batch()` for D1 throughput; per-request overhead, not query time,
-  is usually the throughput limiter.
-- Treat Durable Object storage as the system of record for anything an
-  agent session mutates (Section 9, D2), and D1 as the system of record for
-  cross-entity reporting.
+- Start every project with D1 for relational data and one Durable Object class per coordination atom.
+  - Add R2 the moment files or large artifacts appear.
+  - Add KV only for read-heavy configuration or sessions.
+- Design D1 schemas for horizontal split from day one: per-tenant or per-domain databases are cheap (100,000 databases included per account, 0.10 per month each above; usage and storage billed separately), and 10 GB per database is a hard ceiling.
+  - Paginate large result sets: query results over 50 MB fail from 2026-11-04.
+- Use `batch()` for D1 throughput; per-request overhead, not query time, is usually the throughput limiter.
+- Treat Durable Object storage as the system of record for anything an agent session mutates (Section 9, D2), and D1 as the system of record for cross-entity reporting.
 
 ### 4.3 Coordination, asynchronous work, and durable execution
 
@@ -63,22 +56,15 @@ Lab guidance:
 | Agents SDK      | Durable Object based agent runtime                                 | Stateful agents with RPC, scheduling, built-in queue, retries, `AgentWorkflow`, MCP client and server | Requires `nodejs_compat`; each agent class is its own DO binding plus SQLite migration                                                                                                                                                                                                                                                                                           |
 | Cron Triggers   | Time-based entry points                                            | Scheduled kick-off of Queues or Workflows                                                             | Keep the cron handler thin; the work belongs to a Workflow or queue consumer                                                                                                                                                                                                                                                                                                     |
 
-Design rule: Queues for "do this later, maybe many times"; Workflows for
-"do these steps in order and survive failure"; Durable Objects for "keep
-this entity consistent"; Agents SDK when the entity is an agent session.
+Design rule: Queues for "do this later, maybe many times"; Workflows for "do these steps in order and survive failure"; Durable Objects for "keep this entity consistent"; Agents SDK when the entity is an agent session.
 
 Workflows detail that shapes the lab's lifecycle model (Section 8):
 
-- Steps are the persistence and retry boundary. A step's return value is
-  stored and replayed; side effects inside a step can run twice, so external
-  writes must be idempotent.
-- Waiting instances (sleeping, waiting for an event, awaiting retry) do not
-  count toward concurrency, so long approval waits are cheap.
+- Steps are the persistence and retry boundary.
+  - A step's return value is stored and replayed; side effects inside a step can run twice, so external writes must be idempotent.
+- Waiting instances (sleeping, waiting for an event, awaiting retry) do not count toward concurrency, so long approval waits are cheap.
 - Large outputs belong in R2 with a reference returned from the step.
-- Completed instance state retention defaults to 7 days on Paid for
-  Workflows created on or after 2026-09-10 (30-day maximum; `default_retention`
-  on the binding or `retention` per instance; 3 days on Free); durable records
-  must be exported to D1 or R2 before expiry (Section 11).
+- Completed instance state retention defaults to 7 days on Paid for Workflows created on or after 2026-09-10 (30-day maximum; `default_retention` on the binding or `retention` per instance; 3 days on Free); durable records must be exported to D1 or R2 before expiry (Section 11).
 
 ### 4.4 AI layer: inference, gateway, agents, tools
 
@@ -94,21 +80,14 @@ Workflows detail that shapes the lab's lifecycle model (Section 8):
 
 Notes that affect design:
 
-- AI Gateway's `/compat` endpoint is deprecated for
-  single-model calls. Dynamic routes can still be invoked through it for
-  existing integrations, but new integrations should use the REST API
-  (`/ai/v1/chat/completions`) or the `ai` binding; the Universal Endpoint is
-  deprecated outright.
-- Gateway authentication and upstream provider credentials are separate
-  concerns; provider keys belong in Secrets Store or BYOK, never in Worker
-  variables.
-- Agents SDK marks Voice, Browser tools, Think, and Code Mode as
-  experimental; treat them as research spikes, not client commitments.
+- AI Gateway's `/compat` endpoint is deprecated for single-model calls.
+  - Dynamic routes can still be invoked through it for existing integrations, but new integrations should use the REST API (`/ai/v1/chat/completions`) or the `ai` binding; the Universal Endpoint is deprecated outright.
+- Gateway authentication and upstream provider credentials are separate concerns; provider keys belong in Secrets Store or BYOK, never in Worker variables.
+- Agents SDK marks Voice, Browser tools, Think, and Code Mode as experimental; treat them as research spikes, not client commitments.
 
 ### 4.5 Executing generated or untrusted code
 
-Cloudflare offers two sandbox environments, both reached through a Worker
-(available on Workers Paid):
+Cloudflare offers two sandbox environments, both reached through a Worker (available on Workers Paid):
 
 | Environment              | What it is                                                                                                                                         | Choose when                                                                                                   | Controls (verified 2026-10-27)                                                                                                                   |
 | ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -118,12 +97,8 @@ Cloudflare offers two sandbox environments, both reached through a Worker
 Rules:
 
 - Generated code never runs inline in a request handler.
-- Default to Dynamic Workers; escalate to Containers only when Linux is a
-  requirement.
-- The `@cloudflare/sandbox` package line matters: stable 0.x and the 1.0
-  preview on the `@next` tag differ; new projects should start on `@next`,
-  and a preview Worker package must pair with the matching preview container
-  image.
+- Default to Dynamic Workers; escalate to Containers only when Linux is a requirement.
+- The `@cloudflare/sandbox` package line matters: stable 0.x and the 1.0 preview on the `@next` tag differ; new projects should start on `@next`, and a preview Worker package must pair with the matching preview container image.
 
 ### 4.6 Multi-tenancy and client dispatch
 
@@ -134,11 +109,9 @@ Rules:
 | Durable Objects per tenant | Isolation inside one Worker                                                     | Per-tenant SQLite state with strict serializability; simplest model for standard engagements                                                                                                                                                                                                                                                                                                                                     |
 | Previews                   | Isolation per branch, not per tenant                                            | Not a tenancy mechanism; listed here to avoid confusion                                                                                                                                                                                                                                                                                                                                                                          |
 
-Workflow bindings are now attachable to user Workers (verified 2026-10-27),
-which removes the constraint that made D1 option C mandatory for durable
-processes. The remaining namespace gaps are cron triggers and gradual
-deployments. D1's stated rationale predates this change; re-review is
-tracked in DEV-109 before the decision is amended.
+- Workflow bindings are now attachable to user Workers (verified 2026-10-27), which removes the constraint that made D1 option C mandatory for durable processes.
+- The remaining namespace gaps are cron triggers and gradual deployments.
+- D1's stated rationale predates this change; re-review is tracked in DEV-109 before the decision is amended.
 
 ### 4.7 Delivery tooling: configuration, CI/CD, previews, releases
 
@@ -155,12 +128,9 @@ tracked in DEV-109 before the decision is amended.
 
 Secrets handling facts that affect process:
 
-- `wrangler secret put` and `secret delete` create and deploy a new version
-  immediately; use the `wrangler versions secret` workflow when a secret
-  change must be staged with code.
+- `wrangler secret put` and `secret delete` create and deploy a new version immediately; use the `wrangler versions secret` workflow when a secret change must be staged with code.
 - Local secret files are not uploaded; `.dev.vars` is local only.
-- The `wrangler login` OAuth flow does not support granular scopes; CI and
-  agents use account-owned API tokens with the narrowest role.
+- The `wrangler login` OAuth flow does not support granular scopes; CI and agents use account-owned API tokens with the narrowest role.
 
 ### 4.8 Observability
 

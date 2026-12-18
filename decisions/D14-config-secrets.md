@@ -1,7 +1,6 @@
 # D14. Configuration and secret management
 
-Default: one centralized configuration and secret store per environment
-plane, with repositories holding references and never values.
+Default: one centralized configuration and secret store per environment plane, with repositories holding references and never values.
 
 | Plane                       | Store                                                                                                     | Rule                                                                                                                 |
 | --------------------------- | --------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
@@ -11,15 +10,10 @@ plane, with repositories holding references and never values.
 
 Non-negotiables:
 
-- PII is never committed to any repository, including private and
-  local-only repositories, because a remote can be added later.
+- PII is never committed to any repository, including private and local-only repositories, because a remote can be added later.
 - Long-lived plaintext secrets on disk are a finding, not a convention.
-  Material at rest is protected per reference/secrets-tiers.md 7.4
-  and reference/protection-at-rest.md.
+  - Material at rest is protected per reference/secrets-tiers.md 7.4 and reference/protection-at-rest.md.
 - Secrets never enter agent context, prompts, or logs (Principle 7).
 - Every secret has a named owner, a scope, and a rotation trigger.
 
-Full architecture, platform-by-platform secret-store inventory, and the
-staging and production research strategy live in
-the reference contracts under `../reference/` (store layout, resolution,
-protection, tiers, inventory).
+Full architecture, platform-by-platform secret-store inventory, and the staging and production research strategy live in the reference contracts under `../reference/` (store layout, resolution, protection, tiers, inventory).

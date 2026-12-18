@@ -2,10 +2,8 @@
 
 Naming standards for repositories in the DevArtsLab GitHub org.
 
-Provenance: originally authored as `docs/wiki/Repository-Naming-Conventions.md`
-in the `devarts-business` repository (added in commit `7dbe1ea`) and promoted
-here on 2026-11-11 because its scope is org-wide, not plan-specific. Git
-history for the original file remains in that repository.
+- Provenance: originally authored as `docs/wiki/Repository-Naming-Conventions.md` in the `devarts-business` repository (added in commit `7dbe1ea`) and promoted here on 2026-11-11 because its scope is org-wide, not plan-specific.
+- Git history for the original file remains in that repository.
 
 ## Format
 
@@ -21,8 +19,7 @@ history for the original file remains in that repository.
 | `devarts-`    | Internal tooling and business docs    | `devarts-mail`, `devarts-business`                 |
 | `tool-`       | Reusable utilities and helper scripts | `tool-airtable-export`, `tool-universal-ai-config` |
 
-Project, client, and experiment repos use plain descriptive names with no
-prefix: `voice-quote`, `documind`, `health-pulse`.
+Project, client, and experiment repos use plain descriptive names with no prefix: `voice-quote`, `documind`, `health-pulse`.
 
 ## Type suffixes
 
@@ -47,8 +44,8 @@ Every repo should have:
 
 ## Local clones
 
-Local directory names must match the repo name exactly. If a repo is renamed
-on GitHub, rename the local directory and update the remote URL:
+- Local directory names must match the repo name exactly.
+- If a repo is renamed on GitHub, rename the local directory and update the remote URL:
 
 ```bash
 git remote set-url origin <new-url>

@@ -9,11 +9,8 @@ Every option reduces to one of two shapes:
 | Sync into the platform | The store is the source of truth; values are pushed into the platform's own secret store; the app reads ordinary bindings or environment variables | Simple, no runtime dependency, no startup latency; values exist in two places and can drift                            |
 | Fetch at runtime       | The platform holds one bootstrap credential; the app pulls the rest at startup                                                                     | One source of truth; adds a runtime dependency, a startup cost, and a bootstrap credential that is now the crown jewel |
 
-Recommendation for the lab: **sync into the platform.** The production
-architecture is Cloudflare-native, where bindings are the integration layer
-(foundation Principle 8) and a runtime fetch would trade a configuration
-concern for an availability dependency. Drift is managed by making the sync
-one-directional and automated, never manual dashboard editing.
+- Recommendation for the lab: **sync into the platform.** The production architecture is Cloudflare-native, where bindings are the integration layer (foundation Principle 8) and a runtime fetch would trade a configuration concern for an availability dependency.
+- Drift is managed by making the sync one-directional and automated, never manual dashboard editing.
 
 ### 7.2 Options assessed
 
@@ -55,52 +52,32 @@ A three-tier model, chosen because no single store covers every plane well:
 
 Rules for the sync:
 
-- One direction only, Tier 2 to Tier 3. A dashboard edit is drift and gets
-  overwritten; this is intentional.
-- Environment-scoped: a staging value can never be promoted into production
-  by accident, because the mapping is declared, not typed.
-- Rotation is a tracked operation that updates Tier 2 and re-syncs, and
-  emits an audit event (reference/audit-events.md `secret.rotated`).
-- The secret inventory surfaces in the administrative interface
-  (foundation Section 23), by name and metadata only.
+- One direction only, Tier 2 to Tier 3.
+  - A dashboard edit is drift and gets overwritten; this is intentional.
+- Environment-scoped: a staging value can never be promoted into production by accident, because the mapping is declared, not typed.
+- Rotation is a tracked operation that updates Tier 2 and re-syncs, and emits an audit event (reference/audit-events.md `secret.rotated`).
+- The secret inventory surfaces in the administrative interface (foundation Section 23), by name and metadata only.
 
-Note the deployment mechanics already recorded in foundation Section 4.7:
-`wrangler secret put` deploys a new version immediately, so a secret change
-that must ship with code uses the staged versions workflow instead.
+Note the deployment mechanics already recorded in foundation Section 4.7: `wrangler secret put` deploys a new version immediately, so a secret change that must ship with code uses the staged versions workflow instead.
 
 ### 7.4 What was actually adopted (supersedes 7.3)
 
-Resolved 2026-11-15 (reference/config-open-questions.md S1 and S2): the lab
-runs the **vault** architecture, not the three-tier target above.
+Resolved 2026-11-15 (reference/config-open-questions.md S1 and S2): the lab runs the **vault** architecture, not the three-tier target above.
 
-- macOS Keychain is the single store for application secrets: generic
-  passwords under `<org>-<scope>` services, account = variable name.
-- Repositories and env templates hold `keychain://<service>/<account>`
-  references, never values; `vault/bin/envrun` resolves them into the child
-  process for its lifetime only.
-- `vault/bin/vault-track` keeps the org-project-env reference registry in
-  the workspace store (`<store>/vault.db`) with value-hash versions and an
-  audit log of every resolution.
-- Backups are age-encrypted snapshots written outside the workspace by
-  `vault/bin/vault-backup` (weekly, launchd), with a passphrase panic export
-  for recovery.
-- No Infisical or cross-platform runtime store was adopted: not worth its
-  operational cost at current volume. No 1Password account exists; `op://`
-  stays a supported envrun resolver option if one is ever added.
-- Tier 3 runtime sync targets are unchanged in principle: platform-native
-  stores (Worker secrets, Secrets Store, GitHub Actions secrets, Devin
-  secrets) are fed one-directionally, but the source of truth is the
-  Keychain, not SOPS ciphertext.
+- macOS Keychain is the single store for application secrets: generic passwords under `<org>-<scope>` services, account = variable name.
+- Repositories and env templates hold `keychain://<service>/<account>` references, never values; `vault/bin/envrun` resolves them into the child process for its lifetime only.
+- `vault/bin/vault-track` keeps the org-project-env reference registry in the workspace store (`<store>/vault.db`) with value-hash versions and an audit log of every resolution.
+- Backups are age-encrypted snapshots written outside the workspace by `vault/bin/vault-backup` (weekly, launchd), with a passphrase panic export for recovery.
+- No Infisical or cross-platform runtime store was adopted: not worth its operational cost at current volume.
+  - No 1Password account exists; `op://` stays a supported envrun resolver option if one is ever added.
+- Tier 3 runtime sync targets are unchanged in principle: platform-native stores (Worker secrets, Secrets Store, GitHub Actions secrets, Devin secrets) are fed one-directionally, but the source of truth is the Keychain, not SOPS ciphertext.
 - Revisit only if multi-machine or per-client isolation forces it.
 
-The 7.2 options analysis and 7.3 target are kept as the decision record of
-what was evaluated; 7.4 is the current truth.
+The 7.2 options analysis and 7.3 target are kept as the decision record of what was evaluated; 7.4 is the current truth.
 
 ## 8. Plane 4: distributed and self-hosted products
 
-For products shipped to users under a self-hosted distribution ADR
-(career-tracker ADR-0016 is the reference case), the posture inverts: the
-lab must hold nothing.
+For products shipped to users under a self-hosted distribution ADR (career-tracker ADR-0016 is the reference case), the posture inverts: the lab must hold nothing.
 
 | Concern               | Rule                                                                                                        |
 | --------------------- | ----------------------------------------------------------------------------------------------------------- |

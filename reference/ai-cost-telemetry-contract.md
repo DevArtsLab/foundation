@@ -1,19 +1,17 @@
 # AI cost telemetry contract
 
-Normative contract for ai-cost telemetry ports (LAB-ADR-0003, LAB-ADR-0004).
-Ports implement this document; they do not define it.
+- Normative contract for ai-cost telemetry ports (LAB-ADR-0003, LAB-ADR-0004).
+- Ports implement this document; they do not define it.
 
 ## Version
 
-`SCHEMA_VERSION = 1`. Bump on any change to tables, columns, or the
-deterministic-JSON rule. Each port writes `PRAGMA user_version = SCHEMA_VERSION`
-into its ledger; a port that opens a ledger with a higher `user_version`
-than it implements must refuse to write.
+- `SCHEMA_VERSION = 1`.
+- Bump on any change to tables, columns, or the deterministic-JSON rule.
+- Each port writes `PRAGMA user_version = SCHEMA_VERSION` into its ledger; a port that opens a ledger with a higher `user_version` than it implements must refuse to write.
 
 ## Table: ai_calls
 
-One row per provider call, plus one `cache_hit = 1` row per response-cache
-hit (zero cost, zero tokens).
+One row per provider call, plus one `cache_hit = 1` row per response-cache hit (zero cost, zero tokens).
 
 | Column | Type | Null | Meaning |
 | ------ | ---- | ---- | ------- |
@@ -49,19 +47,15 @@ Index: `idx_calls_feature_ts (feature, ts)`.
 
 `sha256_hex(provider | "|" | model | "|" | deterministic_json(request_body))`
 
-Deterministic JSON: keys sorted, separators `,` and `:`, raw UTF-8 (no ASCII
-escaping), no whitespace. A top-level string body is hashed as-is.
+- Deterministic JSON: keys sorted, separators `,` and `:`, raw UTF-8 (no ASCII escaping), no whitespace.
+- A top-level string body is hashed as-is.
 
 ## Usage normalization
 
-Anthropic `usage`: `input_tokens` (already excludes cached),
-`output_tokens`, `cache_creation_input_tokens`,
-`cache_read_input_tokens`.
-OpenAI `usage`: `input_tokens = prompt_tokens - cached_tokens`,
-`output_tokens = completion_tokens`, cached read from
-`prompt_tokens_details.cached_tokens`, cache_write 0.
+- Anthropic `usage`: `input_tokens` (already excludes cached), `output_tokens`, `cache_creation_input_tokens`, `cache_read_input_tokens`.
+- OpenAI `usage`: `input_tokens = prompt_tokens - cached_tokens`, `output_tokens = completion_tokens`, cached read from `prompt_tokens_details.cached_tokens`, cache_write 0.
 
 ## Conformance
 
-`tool-ai-costs/conformance/*.json` holds golden vectors (cache keys,
-usage extraction, cost). Every port's test suite must consume them.
+- `tool-ai-costs/conformance/*.json` holds golden vectors (cache keys, usage extraction, cost).
+- Every port's test suite must consume them.

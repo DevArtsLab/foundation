@@ -1,10 +1,13 @@
 # A6-RECOVERY-PATH - owner credential recovery runbook
 
-Status: final, 2026-10-28. Implements the "documented recovery path" item of DEV-120 (A6 owner-credential hardening, concepts/threat-model-lab.md revision 3). Owner decisions recorded at the bottom.
+- Status: final, 2026-10-28.
+- Implements the "documented recovery path" item of DEV-120 (A6 owner-credential hardening, concepts/threat-model-lab.md revision 3).
+- Owner decisions recorded at the bottom.
 
 ## Scope
 
-Recovery paths for loss or compromise of the owner identity on: GitHub, Cloudflare, Google, Linear, and the developer machine's session. One-person lab: no second admin exists, so every path assumes solo recovery.
+- Recovery paths for loss or compromise of the owner identity on: GitHub, Cloudflare, Google, Linear, and the developer machine's session.
+- One-person lab: no second admin exists, so every path assumes solo recovery.
 
 ## Prevention baseline (from the accepted control)
 
@@ -40,8 +43,10 @@ Open an incident issue (label `Incident`) once access is restored.
 
 ### Key suspected stolen or credential replayed (compromise, not just loss)
 
-1. Treat as an incident, not a lockout. Sign out all sessions on every provider from a known-clean device.
-2. Revoke all OAuth apps, API tokens, PATs and SSH keys; re-issue only what is needed, short-lived where supported. `tool-github-actions-audit/token_audit.py` enumerates Actions secrets and Cloudflare tokens to drive the rotation list.
+1. Treat as an incident, not a lockout.
+   - Sign out all sessions on every provider from a known-clean device.
+2. Revoke all OAuth apps, API tokens, PATs and SSH keys; re-issue only what is needed, short-lived where supported.
+   - `tool-github-actions-audit/token_audit.py` enumerates Actions secrets and Cloudflare tokens to drive the rotation list.
 3. Rotate all secrets reachable through the compromised identity per reference/secrets-tiers.md.
 4. Review audit trail (hash-chained event log, GitHub audit log, Cloudflare audit log, Linear history) for actions taken during the compromise window.
 5. Post-incident issue in Linear (label `Incident`) linked to DEV-120.

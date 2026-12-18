@@ -1,7 +1,7 @@
 # Platform inventory: every store the lab touches
 
-Each platform the lab uses that can hold a secret, what it is authoritative
-for, and the constraint that matters. Verified 2026-10-25; keychain rows updated 2026-12-18.
+- Each platform the lab uses that can hold a secret, what it is authoritative for, and the constraint that matters.
+- Verified 2026-10-25; keychain rows updated 2026-12-18.
 
 | Platform                     | Store                                                    | Authoritative for                              | Key facts and constraints                                                                                                                                                                                                                                                                                   |
 | ---------------------------- | -------------------------------------------------------- | ---------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -27,5 +27,4 @@ for, and the constraint that matters. Verified 2026-10-25; keychain rows updated
 | Linear                       | API keys, OAuth apps                                     | Work tracking automation                       | Agent-facing; scope narrowly since agents hold it                                                                                                                                                                                                                                                           |
 | Cloudflare Access            | Service tokens                                           | Headless access to protected surfaces          | The documented fix for agents blocked by Access (DEV-83); a service token bypasses identity, so scope and rotate deliberately                                                                                                                                                                               |
 
-Cross-cutting findings from this inventory are recorded with the
-architecture rationale: `concepts/config-model.md` Section 2.
+Cross-cutting findings from this inventory are recorded with the architecture rationale: `concepts/config-model.md` Section 2.

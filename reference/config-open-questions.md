@@ -11,18 +11,11 @@ Re-verification cadence, following the reference/research-policy.md decay policy
 
 Research tasks, in dependency order:
 
-1. Validate the Section 4 tree and the Section 5 resolution chain on a
-   second machine or container, since portability is the central claim and
-   is currently untested.
-2. Prove the Tier 2 to Tier 3 sync for one real credential end to end,
-   including rotation, before generalizing.
-3. Measure the operational cost of SOPS plus age for an operator working
-   alone, and decide whether a runtime store is warranted yet or is
-   premature infrastructure.
-4. Decide the inventory generator's source: derived from the store, or a
-   declared manifest validated against it.
-5. Define the agent scoping model concretely: which tier an unattended
-   agent may reach, and how a per-task scope is issued and expires.
+1. Validate the Section 4 tree and the Section 5 resolution chain on a second machine or container, since portability is the central claim and is currently untested.
+2. Prove the Tier 2 to Tier 3 sync for one real credential end to end, including rotation, before generalizing.
+3. Measure the operational cost of SOPS plus age for an operator working alone, and decide whether a runtime store is warranted yet or is premature infrastructure.
+4. Decide the inventory generator's source: derived from the store, or a declared manifest validated against it.
+5. Define the agent scoping model concretely: which tier an unattended agent may reach, and how a per-task scope is issued and expires.
 
 Open questions:
 

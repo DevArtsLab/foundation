@@ -11,10 +11,7 @@
 | Q7  | ~~End-user authentication default~~ Resolved 2026-10-25 by LAB-ADR-0001: identity-provider first, no shared credential database; SSO plus Access for internal, multi-tenant IdP per client for client services. Remaining per-project choice is which IdP, recorded as a project ADR | Resolved       | Resolved                                                                         |
 | Q8  | Visibility and packaging of trade-craft repos (`agent-skills`, future component registry): what stays public, what goes private or client-licensed. Default: everything stays public; treat anything already public as permanently copied                                            | Lab lead       | First production end-to-end product or first paying client, whichever is earlier |
 
-An open question should carry a default and a needed-by where one is
-reasonable. A question with a default resolves itself: if no answer
-arrives by the time it is needed, the default applies and the decision is
-recorded as an ADR noting it was taken by default. This keeps unmade
-decisions from becoming permanent by silence. (Convention adopted from
-the waykeeper open-decisions register, which gives every row a
-recommendation, a default, and a needed-by.)
+- An open question should carry a default and a needed-by where one is reasonable.
+- A question with a default resolves itself: if no answer arrives by the time it is needed, the default applies and the decision is recorded as an ADR noting it was taken by default.
+- This keeps unmade decisions from becoming permanent by silence.
+- (Convention adopted from the waykeeper open-decisions register, which gives every row a recommendation, a default, and a needed-by.)

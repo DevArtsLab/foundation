@@ -1,9 +1,7 @@
 # Performance baseline
 
-Three tiers: binding minimums for every repo, platform-provided behavior
-that must not be hand-built, and a per-app checklist for user-facing
-interfaces. Tactics are means, not rules; the binding tier is small on
-purpose.
+- Three tiers: binding minimums for every repo, platform-provided behavior that must not be hand-built, and a per-app checklist for user-facing interfaces.
+- Tactics are means, not rules; the binding tier is small on purpose.
 
 ## Binding minimums
 
@@ -20,10 +18,9 @@ purpose.
 
 ## Platform-provided; do not hand-build
 
-The platform tier covers the areas below. Implementing any of them in
-application code is a defect. What the platforms actually do is a decaying
-fact and lives only in `reference/cloudflare-catalog.md` and the D5/D3
-decision files; it is not restated here.
+- The platform tier covers the areas below.
+- Implementing any of them in application code is a defect.
+- What the platforms actually do is a decaying fact and lives only in `reference/cloudflare-catalog.md` and the D5/D3 decision files; it is not restated here.
 
 - CDN serving of static assets
 - Compression and browser caching of statics
@@ -33,8 +30,7 @@ decision files; it is not restated here.
 
 ## Per-app checklist
 
-Applied during implementation of user-facing apps; reviewed at launch,
-not binding on internal tools.
+Applied during implementation of user-facing apps; reviewed at launch, not binding on internal tools.
 
 - Loading skeletons on async views
 - Debounced search and autocomplete inputs
