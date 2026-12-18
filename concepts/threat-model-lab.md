@@ -83,7 +83,7 @@ Coverage check: every boundary and every attacker profile maps to at least one t
 | Untrusted content to agents | Memory and context poisoning: untrusted or inferred facts silently become authoritative | A2       | Trust levels and provenance on every fact; quarantine until human-promoted; invalidation preserves history instead of overwriting                                                            |
 | Untrusted content to agents | Automated access violates a source's terms (complaint, block, legal exposure)           | A1, A2   | One source card per source: dated terms status (allowed, restricted, forbidden, unknown); forbidden means import-only; per-source rate limits and kill switches                              |
 | Developer machine           | Local user or shared-machine read of the `config/` store and agent configs              | A5       | vault architecture of reference/secrets-tiers.md 7.4; least-privilege agent scopes                                                                                                            |
-| Developer machine           | Owner credential compromised off-machine (phishing, token theft, replay)                | A6       | Owner-credential hardening (hardware keys, short-lived tokens, monthly session and authorized-app review, recovery path; accepted revision 3, not yet implemented); least-privilege scoping  |
+| Developer machine           | Owner credential compromised off-machine (phishing, token theft, replay)                | A6       | Owner-credential hardening (short-lived tokens, monthly session and authorized-app review, recovery path; accepted revision 3, not yet implemented); least-privilege scoping  |
 | Supply chain                | Compromised or brand-new dependency, Action, MCP server, or skill                       | A4       | 7-day minimum release age; lockfiles; pre-push review; license gate (permissive in-process, copyleft as separate services, `THIRD_PARTY.md`); pinned MCP and skill digests with review notes |
 | Agents and tooling          | Rogue or runaway agent: unbounded actions or spend                                      | A2, A4   | Bounded steps, seconds, and spend per agent; kill switches; per-agent tokens at least privilege; approval gates for side effects                                                             |
 | Agents and tooling          | Audit tampering: events altered, dropped, or forged                                     | A3, A6   | CloudEvents envelope; per-tenant hash chain verified on schedule; digests not payloads; "no event, no result" write rule (Appendix B)                                                        |
@@ -102,7 +102,7 @@ Coverage check: every boundary and every attacker profile maps to at least one t
 - Audit events are tamper-evident: CloudEvents envelope, per-tenant hash chain verified on schedule, payloads referenced by digest, synchronous "no event, no result" writes (Appendix B, revision 3d).
 - PII in committed documentation is placeholdered, not embedded: `{{PII:<TOKEN>}}` tokens, a committed registry plus gitignored overlay, sentinel scans on edit and pre-publish, history scrub treated as assume-breached (`reference/pii-policy.md`, revision 3d).
 - Facts from untrusted content and agent inference are quarantined with trust level and provenance until human-promoted (Section 14, revision 3d).
-- Owner credentials are hardened against A6: hardware security keys on GitHub, Cloudflare, and Google; short-lived tokens for CI and agents; a monthly review of active sessions and authorized apps; a documented recovery path (owner decision 2026-10-28, revision 3).
+- Owner credentials are hardened against A6: short-lived tokens for CI and agents; a monthly review of active sessions and authorized apps; a documented recovery path (owner decision 2026-10-28, revision 3).
 
 - Note: these are the charter's **intended** controls.
 - A finding showing that a repository does not implement one of them is a real finding, not a duplicate of the control.
@@ -123,7 +123,7 @@ Coverage check: every boundary and every attacker profile maps to at least one t
 
 ## Lab owner decisions (2026-10-28)
 
-- Owner-credential hardening control for A6 accepted, modified: hardware security key on GitHub, Cloudflare, and Google; short-lived tokens for CI and agents; a **monthly** (not quarterly) review of sessions and authorized apps; documented recovery path.
+- Owner-credential hardening control for A6 accepted, modified: short-lived tokens for CI and agents; a **monthly** (not quarterly) review of sessions and authorized apps; documented recovery path.
 
 ## Controls vs. reality (refinement input)
 
