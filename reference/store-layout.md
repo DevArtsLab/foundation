@@ -27,7 +27,7 @@
 |   |   |-- env/                       shared-scope rendered profiles (gitignored refs)
 |   |   +-- <platform>/<env>/secrets/
 |   |
-|   |-- projects/<slug>/               entity axis: owning project
+|   |-- projects/<slug>/               entity type: owning project
 |   |   |-- env/                       rendered dotenv + profiles, gitignored
 |   |   +-- <platform>/<env>/
 |   |       |-- secrets/               (ENCRYPTED)
@@ -51,7 +51,7 @@ Layout rules:
 - Uniform leaf: every `<entity>/<platform>/<env>/` holds the same `{secrets, config, data}` triple.
   - `_default` and `_template` dirs hold per-entity-type defaults (proven in the RTS repository).
 - Encrypt `secrets/` subtrees only; `config/` and `data/` stay tracked plaintext.
-  - `env/` renders gitignored dotenv inside each entity dir (`<axis>/<slug>/env/`).
+  - `env/` renders gitignored dotenv inside each entity dir (`<entity-type>/<slug>/env/`).
   - The marker's `env` key names that subdir; consumers resolve it, never hardcode a path. A value containing `/` denotes the retired schema-1 env-root layout.
 
 Data flow for a local run:
