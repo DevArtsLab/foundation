@@ -1,7 +1,7 @@
 # Market signals and alignment contract
 
 - > Lab-wide market alignment contract, revision 2. > What the lab collects to prove positioning; how roadmaps, resumes, and > pitches stay aligned. > > **Last scan:** 2026-12-07 (DEV-125 monthly pass; 2026-12-01 pass ran > Linear-only; baseline 2026-10-28) > **Driver:** Linear DEV-125 (living research ticket) > **Decay policy:** every fact carries a date + source.
-- Facts older than 2 > quarters are stale until re-verified by the next DEV-125 pass. > **Signal data:** `../research/foundation/market-signals.md` (verified corpus, > keyword watchlist, measured outcomes, source registers).
+- Facts older than 2 > quarters are stale until re-verified by the next DEV-125 pass. > **Signal data:** `../research/foundation-evidence/market-signals.md` (verified corpus, > keyword watchlist, measured outcomes, source registers).
 
 ## Status
 
@@ -11,7 +11,7 @@
 
 1. DEV-125 pass reruns the bounded web scan (3-6 queries: hiring keywords, exec-valued engineering metrics, AI/agentic market numbers).
 2. Findings updated in place in DEV-125; decayed claims marked `(stale, replaced by X)`.
-3. Deltas synced to the signal corpus (`../research/foundation/market-signals.md`) and into Linear doc "Contribution Ledger: Conventions + Stats" -> Market signal lens.
+3. Deltas synced to the signal corpus (`../research/foundation-evidence/market-signals.md`) and into Linear doc "Contribution Ledger: Conventions + Stats" -> Market signal lens.
 4. Cadence: monthly while applications/partnerships are active, quarterly otherwise.
 
 ## Collection contract (what every ledger entry must carry)

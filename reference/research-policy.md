@@ -21,5 +21,5 @@
 | Product names                  | Browser Rendering to Browser Run, Pipelines to Basin, Sandbox naming      | On encounter                              |
 | Deprecations                   | AI Gateway Unified API for single-model calls, Pages for new projects     | Quarterly                                 |
 
-- Verification is a Section 22 register update plus a pass note in `../research/foundation/source-verification-log.md`.
+- Verification is a Section 22 register update plus a pass note in `../research/foundation-evidence/source-verification-log.md`.
 - Log the refinement in Linear as well.

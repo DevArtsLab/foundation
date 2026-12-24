@@ -7,7 +7,7 @@
 - Convention: sources are upstream; components are imported, owned, and evolved by the lab.
 - Upstream is never a runtime dependency.
 
-Per-source evaluation notes live outside platform docs: `../research/foundation/component-sources/`.
+Per-source evaluation notes live outside platform docs: `../research/foundation-evidence/component-sources/`.
 
 ## Evaluation checklist
 

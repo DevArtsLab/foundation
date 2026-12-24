@@ -2,7 +2,7 @@
 
 - All sources read on 2026-10-21 in markdown form.
 - Re-verify per Section 2.2.
-- Pass narratives (re-verification journal): `../research/foundation/source-verification-log.md`.
+- Pass narratives (re-verification journal): `../research/foundation-evidence/source-verification-log.md`.
 
 | Topic                            | URL                                                                                     |
 | -------------------------------- | --------------------------------------------------------------------------------------- |

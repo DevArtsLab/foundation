@@ -10,7 +10,7 @@
 
 ## 2. Estate observations
 
-- Workspace estate audit 2026-10-25: `../research/foundation/config-audit-2026-10-25.md`.
+- Workspace estate audit 2026-10-25: `../research/foundation-evidence/config-audit-2026-10-25.md`.
 - Cross-cutting findings from the platform inventory (current table: `reference/platform-inventory.md`):
 
 - At least eight independent runtime stores: without a declared source of truth, rotation is guesswork.
